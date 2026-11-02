@@ -25,3 +25,4 @@ The [README](../README.md) is the entry point: quick start, configuration order,
 |---|---|
 | [131k context decode](studies/131k-decode.md) | Ternary Bonsai PQ2_0 vs GSQ-RCO IQ3_S, ngram speculation ceiling |
 | [CPU MoE offload](studies/cpu-moe-offload.md) | Mac CPU-offload penalty at two context sizes |
+| [Four engines, one GGUF](studies/engine-comparison-ornith-4050.md) | llama.cpp vs Strata, PolyStrata and UnbiasedStrata on Ornith 35B-A3B, 6 GB laptop GPU |
