@@ -1,0 +1,7 @@
+Implement `sample_frame_indices(n_frames, src_fps, target_fps, n_samples, seed=None)` in Python with numpy. A video has `n_frames` frames at `src_fps`. Return an int array of `n_samples` frame indices into the original video, chosen like this (always round half up, i.e. `floor(x + 0.5)`):
+
+1. Resample the timeline to `target_fps`: there are `m = floor((n_frames - 1) / src_fps * target_fps + 1e-9) + 1` candidate times `k / target_fps` for k in `0..m-1`; candidate k maps to source frame `min(round_half_up(k / target_fps * src_fps), n_frames - 1)`.
+2. With `seed=None`: pick candidate positions `round_half_up(linspace(0, m - 1, n_samples))` and return their source frames. Duplicates are allowed when m < n_samples.
+3. With an integer `seed` (segment jitter, as in TSN): split the m candidates into `n_samples` equal segments with edges `np.linspace(0, m, n_samples + 1)`; use `rng = np.random.default_rng(seed)` and draw one candidate position per segment, from that segment's `[floor(left_edge), max(ceil(right_edge), floor(left_edge) + 1))` range, then clip to `m - 1`. The result must be deterministic for a seed and non-decreasing.
+
+Raise `ValueError` if `n_frames <= 0` or `n_samples <= 0`. Return only complete Python source code.

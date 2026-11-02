@@ -1,0 +1,82 @@
+{
+  "suite_id": "ml-coding-v2",
+  "language": "python",
+  "environment": "numpy, pandas, scikit-learn, scipy and Pillow are installed, plus the ffmpeg and ffprobe command-line tools; PyTorch, OpenCV and librosa are not",
+  "tasks": [
+    {
+      "id": "audio-eer-det",
+      "file": "solution.py",
+      "kind": "write"
+    },
+    {
+      "id": "audio-logmel",
+      "file": "solution.py",
+      "kind": "write"
+    },
+    {
+      "id": "audio-windowing",
+      "file": "solution.py",
+      "kind": "write"
+    },
+    {
+      "id": "audio-eval-report",
+      "file": "solution.py",
+      "kind": "write"
+    },
+    {
+      "id": "video-clip-planner",
+      "file": "solution.py",
+      "kind": "write"
+    },
+    {
+      "id": "video-frame-sampling",
+      "file": "solution.py",
+      "kind": "write"
+    },
+    {
+      "id": "video-probe-extract",
+      "file": "solution.py",
+      "kind": "write"
+    },
+    {
+      "id": "video-clip-aggregate",
+      "file": "solution.py",
+      "kind": "write"
+    },
+    {
+      "id": "vlm-output-parser",
+      "file": "solution.py",
+      "kind": "write"
+    },
+    {
+      "id": "caption-manifest-dedup",
+      "file": "solution.py",
+      "kind": "write"
+    },
+    {
+      "id": "bucket-batcher",
+      "file": "solution.py",
+      "kind": "write"
+    },
+    {
+      "id": "resumable-pipeline",
+      "file": "solution.py",
+      "kind": "write"
+    },
+    {
+      "id": "bugfix-group-split",
+      "file": "split.py",
+      "kind": "fix"
+    },
+    {
+      "id": "bugfix-pipeline-glue",
+      "file": "pipeline.py",
+      "kind": "fix"
+    },
+    {
+      "id": "build-preextractor",
+      "file": "preextract.py",
+      "kind": "write"
+    }
+  ]
+}

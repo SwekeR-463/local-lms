@@ -1,0 +1,9 @@
+Implement `log_mel_spectrogram(wave, sr, n_fft=512, hop=160, n_mels=40, fmin=0.0, fmax=None)` in Python with numpy and scipy (no librosa). `wave` is a 1-D float array. Return a float array of shape (n_mels, n_frames) following these exact steps:
+
+1. If the wave is shorter than `n_fft`, zero-pad it at the end to `n_fft`. There is no centre padding. `n_frames = 1 + (len(wave) - n_fft) // hop`; frame i covers `wave[i*hop : i*hop + n_fft]`.
+2. Multiply each frame by a periodic Hann window of length `n_fft` (`scipy.signal.get_window("hann", n_fft)`).
+3. Power spectrum: `abs(rfft(frame)) ** 2`, giving `n_fft // 2 + 1` bins at frequencies `k * sr / n_fft`.
+4. Mel filterbank with the HTK mel scale (`mel = 2595 * log10(1 + f / 700)`): `n_mels + 2` points equally spaced in mel between `fmin` and `fmax` (`fmax` defaults to `sr / 2`), converted back to Hz. Filter i is the triangle with left, centre, right edges at points i, i+1, i+2: weight `max(0, min((f - left) / (centre - left), (right - f) / (right - centre)))` at each bin frequency f. No area normalisation.
+5. Mel energies = power spectrum times the filterbank; the result is `natural log(energy + 1e-10)`, transposed to (n_mels, n_frames).
+
+Do not modify the input. Return only complete Python source code.

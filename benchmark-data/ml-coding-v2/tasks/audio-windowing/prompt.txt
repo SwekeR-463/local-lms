@@ -1,0 +1,5 @@
+Implement two functions in Python with numpy for feeding variable-length audio to a fixed-window classifier.
+
+`window_audio(wave, sr, win_s, hop_s)` splits the 1-D array `wave` into windows. Let `w = int(round(win_s * sr))` and `h = int(round(hop_s * sr))`. Window i starts at sample `i * h` and holds `w` samples. The number of windows is 0 for an empty wave, 1 if `len(wave) <= w`, and otherwise `1 + ceil((len(wave) - w) / h)`. A window that runs past the end is zero-padded. Return an array of shape `(n_windows, w)` with the same dtype as the input (shape `(0, w)` for an empty wave).
+
+`aggregate_window_probs(probs, method)` combines per-window class probabilities `probs` of shape (n_windows, n_classes) into one clip-level vector of length n_classes: `"mean"` averages over windows, `"max"` takes the per-class maximum, and `"vote"` returns each class's share of the windows whose argmax is that class (argmax ties go to the lowest class index; the vector sums to 1). Raise `ValueError` for an unknown method or for zero windows. Return only complete Python source code.

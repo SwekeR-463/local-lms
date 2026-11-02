@@ -1,0 +1,7 @@
+Write a small video I/O module in Python using numpy and the `ffprobe` / `ffmpeg` command-line tools through `subprocess` (no OpenCV, no PyAV). It must define:
+
+- `class VideoError(Exception)`.
+- `probe_video(path)` returning a dict with `"duration"` (seconds, float), `"fps"` (float), `"n_frames"` (int), `"width"` and `"height"` (ints) for the first video stream. Count the frames exactly (for example with ffprobe's `-count_frames` and `nb_read_frames`).
+- `read_clip(path, start, n_frames, fps, size)` returning a `numpy.uint8` array of shape `(3, n_frames, size, size)` (channels, time, height, width, RGB): decode starting at `start` seconds, resample to `fps` frames per second, and resize each frame to `size` x `size`. It must return exactly `n_frames` frames, and raise `VideoError` if the video has fewer than that many frames available from `start`.
+
+Both functions must raise `VideoError` (never crash or return garbage) for a missing file, a truncated or corrupt file, or a file with no video stream. Return only complete Python source code.
