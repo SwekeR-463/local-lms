@@ -1,0 +1,62 @@
+{
+  "model_id": "ornith15-35b-apex-compact",
+  "engine": "unbiased-ts6",
+  "engine_version": "22abfdb",
+  "base_url": "http://127.0.0.1:8000/v1",
+  "hardware": "13th Gen Intel(R) Core(TM) i5-13420H; NVIDIA GeForce RTX 4050 Laptop GPU, 6141 MiB",
+  "run_at": "2026-11-01T19:04:41+0530",
+  "decode_tokens": 1024,
+  "sampling": {
+    "temperature": 0,
+    "seed": 42
+  },
+  "method": "client-side streaming; prefill_tps = prompt_tokens / time-to-first-token (cold, nonce-prefixed prompt, cache_prompt=false); decode_tps = (completion_tokens - 1) / (last token - first token); first512/last512 are the rates over the first and last 512 generated tokens",
+  "sizes": [
+    {
+      "target_prompt_tokens": 4096,
+      "runs": [
+        {
+          "ok": true,
+          "finish_reason": "length",
+          "ttft_s": 5.574,
+          "decode_s": 22.083,
+          "completion_tokens": 1024,
+          "completion_source": "usage",
+          "server_prompt_tokens": 4091,
+          "decode_tps": 46.325,
+          "decode_tps_first512": 41.666,
+          "prompt_tokens": 4091,
+          "prompt_tokens_source": "usage",
+          "prefill_tps": 734.002,
+          "vram_used_mib": 5407,
+          "mem_available_mib": 12525
+        },
+        {
+          "ok": true,
+          "finish_reason": "length",
+          "ttft_s": 5.079,
+          "decode_s": 19.064,
+          "completion_tokens": 1024,
+          "completion_source": "usage",
+          "server_prompt_tokens": 4086,
+          "decode_tps": 53.66,
+          "decode_tps_first512": 53.862,
+          "prompt_tokens": 4086,
+          "prompt_tokens_source": "usage",
+          "prefill_tps": 804.451,
+          "vram_used_mib": 5427,
+          "mem_available_mib": 12288
+        }
+      ],
+      "runs_ok": 2,
+      "runs_attempted": 2,
+      "prompt_tokens": 4088.5,
+      "ttft_s_median": 5.33,
+      "prefill_tps_median": 769.23,
+      "decode_tps_median": 49.99,
+      "decode_tps_first512_median": 47.76,
+      "decode_tps_last512_median": null,
+      "errors": []
+    }
+  ]
+}

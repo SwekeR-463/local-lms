@@ -1,0 +1,55 @@
+{
+  "corpus": {
+    "mode": "diverse",
+    "source": "python stdlib *.py",
+    "python": "3.12.3",
+    "chars": 4673131,
+    "sha256": "01ac2f902499ba8f0b3522dd94a4cf08fb45ef3c2dddb72f8815332be740c04f"
+  },
+  "model_id": "ornith15-35b-apex-compact",
+  "engine": "llama.cpp-stress",
+  "engine_version": "ca28b4bc0",
+  "base_url": "http://127.0.0.1:8000/v1",
+  "hardware": "13th Gen Intel(R) Core(TM) i5-13420H; NVIDIA GeForce RTX 4050 Laptop GPU, 6141 MiB",
+  "run_at": "2026-11-01T21:03:34+0530",
+  "decode_tokens": 512,
+  "sampling": {
+    "temperature": 0,
+    "seed": 42
+  },
+  "method": "client-side streaming; prefill_tps = prompt_tokens / time-to-first-token (cold, nonce-prefixed prompt, cache_prompt=false); decode_tps = (completion_tokens - 1) / (last token - first token); first512/last512 are the rates over the first and last 512 generated tokens",
+  "sizes": [
+    {
+      "target_prompt_tokens": 120000,
+      "runs": [
+        {
+          "ok": true,
+          "finish_reason": "length",
+          "ttft_s": 1990.391,
+          "decode_s": 24.537,
+          "completion_tokens": 512,
+          "completion_source": "usage",
+          "server_prompt_tokens": 120189,
+          "decode_tps": 20.825,
+          "prompt_tokens": 120189,
+          "slice_offset": 0,
+          "prompt_tokens_source": "usage",
+          "prefill_tps": 60.385,
+          "vram_used_mib": 5609,
+          "gpu_temp_c": 72,
+          "gpu_clock_mhz": 2445,
+          "mem_available_mib": 12182
+        }
+      ],
+      "runs_ok": 1,
+      "runs_attempted": 1,
+      "prompt_tokens": 120189,
+      "ttft_s_median": 1990.39,
+      "prefill_tps_median": 60.38,
+      "decode_tps_median": 20.82,
+      "decode_tps_first512_median": null,
+      "decode_tps_last512_median": null,
+      "errors": []
+    }
+  ]
+}

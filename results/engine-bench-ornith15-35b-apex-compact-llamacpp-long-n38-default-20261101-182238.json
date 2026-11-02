@@ -1,0 +1,78 @@
+{
+  "model_id": "ornith15-35b-apex-compact",
+  "engine": "llamacpp-long-n38-default",
+  "engine_version": "ca28b4bc0",
+  "base_url": "http://127.0.0.1:8000/v1",
+  "hardware": "13th Gen Intel(R) Core(TM) i5-13420H; NVIDIA GeForce RTX 4050 Laptop GPU, 6141 MiB",
+  "run_at": "2026-11-01T18:22:38+0530",
+  "decode_tokens": 2048,
+  "sampling": {
+    "temperature": 0,
+    "seed": 42
+  },
+  "method": "client-side streaming; prefill_tps = prompt_tokens / time-to-first-token (cold, nonce-prefixed prompt, cache_prompt=false); decode_tps = (completion_tokens - 1) / (last token - first token); first512/last512 are the rates over the first and last 512 generated tokens",
+  "sizes": [
+    {
+      "target_prompt_tokens": 4096,
+      "runs": [
+        {
+          "ok": true,
+          "finish_reason": "length",
+          "ttft_s": 29.61,
+          "decode_s": 66.593,
+          "completion_tokens": 2048,
+          "completion_source": "usage",
+          "server_prompt_tokens": 4090,
+          "decode_tps": 30.739,
+          "decode_tps_first512": 30.108,
+          "decode_tps_last512": 31.304,
+          "prompt_tokens": 4090,
+          "prompt_tokens_source": "usage",
+          "prefill_tps": 138.13,
+          "vram_used_mib": 5549,
+          "mem_available_mib": 9713
+        }
+      ],
+      "runs_ok": 1,
+      "runs_attempted": 1,
+      "prompt_tokens": 4090,
+      "ttft_s_median": 29.61,
+      "prefill_tps_median": 138.13,
+      "decode_tps_median": 30.74,
+      "decode_tps_first512_median": 30.11,
+      "decode_tps_last512_median": 31.3,
+      "errors": []
+    },
+    {
+      "target_prompt_tokens": 16384,
+      "runs": [
+        {
+          "ok": true,
+          "finish_reason": "length",
+          "ttft_s": 69.816,
+          "decode_s": 65.879,
+          "completion_tokens": 2048,
+          "completion_source": "usage",
+          "server_prompt_tokens": 16367,
+          "decode_tps": 31.072,
+          "decode_tps_first512": 30.345,
+          "decode_tps_last512": 31.706,
+          "prompt_tokens": 16367,
+          "prompt_tokens_source": "usage",
+          "prefill_tps": 234.43,
+          "vram_used_mib": 5551,
+          "mem_available_mib": 9880
+        }
+      ],
+      "runs_ok": 1,
+      "runs_attempted": 1,
+      "prompt_tokens": 16367,
+      "ttft_s_median": 69.82,
+      "prefill_tps_median": 234.43,
+      "decode_tps_median": 31.07,
+      "decode_tps_first512_median": 30.34,
+      "decode_tps_last512_median": 31.71,
+      "errors": []
+    }
+  ]
+}

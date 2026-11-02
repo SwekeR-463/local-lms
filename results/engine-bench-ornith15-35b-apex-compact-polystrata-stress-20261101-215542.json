@@ -1,0 +1,51 @@
+{
+  "corpus": {
+    "mode": "diverse",
+    "source": "python stdlib *.py",
+    "python": "3.12.3",
+    "chars": 4673131,
+    "sha256": "01ac2f902499ba8f0b3522dd94a4cf08fb45ef3c2dddb72f8815332be740c04f"
+  },
+  "model_id": "ornith15-35b-apex-compact",
+  "engine": "polystrata-stress",
+  "engine_version": "v0.1.45-poly.7+fabae0d",
+  "base_url": "http://127.0.0.1:8000/v1",
+  "hardware": "13th Gen Intel(R) Core(TM) i5-13420H; NVIDIA GeForce RTX 4050 Laptop GPU, 6141 MiB",
+  "run_at": "2026-11-01T21:55:42+0530",
+  "decode_tokens": 512,
+  "sampling": {
+    "temperature": 0,
+    "seed": 42
+  },
+  "method": "client-side streaming; prefill_tps = prompt_tokens / time-to-first-token (cold, nonce-prefixed prompt, cache_prompt=false); decode_tps = (completion_tokens - 1) / (last token - first token); first512/last512 are the rates over the first and last 512 generated tokens",
+  "sizes": [
+    {
+      "target_prompt_tokens": 120000,
+      "runs": [
+        {
+          "ok": false,
+          "error": "no tokens streamed",
+          "disk_read_mib": 3442,
+          "prompt_tokens": null,
+          "slice_offset": 0,
+          "prompt_tokens_source": "unknown",
+          "vram_used_mib": 5765,
+          "gpu_temp_c": 85,
+          "gpu_clock_mhz": 2430,
+          "mem_available_mib": 13067
+        }
+      ],
+      "runs_ok": 0,
+      "runs_attempted": 1,
+      "prompt_tokens": null,
+      "ttft_s_median": null,
+      "prefill_tps_median": null,
+      "decode_tps_median": null,
+      "decode_tps_first512_median": null,
+      "decode_tps_last512_median": null,
+      "errors": [
+        "no tokens streamed"
+      ]
+    }
+  ]
+}

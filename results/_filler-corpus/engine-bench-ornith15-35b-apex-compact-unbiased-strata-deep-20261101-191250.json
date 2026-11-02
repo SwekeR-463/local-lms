@@ -1,0 +1,47 @@
+{
+  "model_id": "ornith15-35b-apex-compact",
+  "engine": "unbiased-strata-deep",
+  "engine_version": "22abfdb+poly.1",
+  "base_url": "http://127.0.0.1:8000/v1",
+  "hardware": "13th Gen Intel(R) Core(TM) i5-13420H; NVIDIA GeForce RTX 4050 Laptop GPU, 6141 MiB",
+  "run_at": "2026-11-01T19:12:50+0530",
+  "decode_tokens": 2048,
+  "sampling": {
+    "temperature": 0,
+    "seed": 42
+  },
+  "method": "client-side streaming; prefill_tps = prompt_tokens / time-to-first-token (cold, nonce-prefixed prompt, cache_prompt=false); decode_tps = (completion_tokens - 1) / (last token - first token); first512/last512 are the rates over the first and last 512 generated tokens",
+  "sizes": [
+    {
+      "target_prompt_tokens": 32768,
+      "runs": [
+        {
+          "ok": true,
+          "finish_reason": "length",
+          "ttft_s": 37.946,
+          "decode_s": 55.401,
+          "completion_tokens": 2048,
+          "completion_source": "usage",
+          "server_prompt_tokens": 32771,
+          "decode_tps": 36.949,
+          "decode_tps_first512": 32.896,
+          "decode_tps_last512": 38.828,
+          "prompt_tokens": 32771,
+          "prompt_tokens_source": "usage",
+          "prefill_tps": 863.628,
+          "vram_used_mib": 5551,
+          "mem_available_mib": 12192
+        }
+      ],
+      "runs_ok": 1,
+      "runs_attempted": 1,
+      "prompt_tokens": 32771,
+      "ttft_s_median": 37.95,
+      "prefill_tps_median": 863.63,
+      "decode_tps_median": 36.95,
+      "decode_tps_first512_median": 32.9,
+      "decode_tps_last512_median": 38.83,
+      "errors": []
+    }
+  ]
+}
