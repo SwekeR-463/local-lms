@@ -1,0 +1,55 @@
+{
+  "corpus": {
+    "mode": "diverse",
+    "source": "python stdlib *.py",
+    "python": "3.12.3",
+    "chars": 4693289,
+    "sha256": "841f97eb612fe69460b5a745f6ccf650e5b15e71f7b01c6b52cf3035f1c4ac01"
+  },
+  "model_id": "inkling2-mini-gsqrco-iq3s",
+  "engine": "e12-ncmoe30",
+  "engine_version": "",
+  "base_url": "http://127.0.0.1:8051/v1",
+  "hardware": "13th Gen Intel(R) Core(TM) i5-13420H; NVIDIA GeForce RTX 4050 Laptop GPU, 6141 MiB",
+  "run_at": "2027-01-01T14:26:01+0530",
+  "decode_tokens": 256,
+  "sampling": {
+    "temperature": 0,
+    "seed": 42
+  },
+  "method": "client-side streaming; prefill_tps = prompt_tokens / time-to-first-token (cold, nonce-prefixed prompt, cache_prompt=false); decode_tps = (completion_tokens - 1) / (last token - first token); first512/last512 are the rates over the first and last 512 generated tokens",
+  "sizes": [
+    {
+      "target_prompt_tokens": 64,
+      "runs": [
+        {
+          "ok": true,
+          "ttft_s": 7.81,
+          "decode_s": 57.034,
+          "completion_tokens": 197,
+          "completion_source": "stream_chunks",
+          "server_prompt_tokens": null,
+          "decode_tps": 3.437,
+          "disk_read_mib": 35359,
+          "prompt_tokens": 88,
+          "slice_offset": 0,
+          "prompt_tokens_source": "tokenize",
+          "prefill_tps": 11.268,
+          "vram_used_mib": 5003,
+          "gpu_temp_c": 61,
+          "gpu_clock_mhz": 2130,
+          "mem_available_mib": 4604
+        }
+      ],
+      "runs_ok": 1,
+      "runs_attempted": 1,
+      "prompt_tokens": 88,
+      "ttft_s_median": 7.81,
+      "prefill_tps_median": 11.27,
+      "decode_tps_median": 3.44,
+      "decode_tps_first512_median": null,
+      "decode_tps_last512_median": null,
+      "errors": []
+    }
+  ]
+}
