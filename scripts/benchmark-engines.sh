@@ -32,29 +32,11 @@ EOF
 
 ENGINE="" MODEL="" ENGINE_VERSION="" BASE_URL=""
 CORPUS=diverse SIZES="4096,16384" DECODE_TOKENS=2048 RUNS=3 LONG_RUNS=1 TIMEOUT_S=7200 API_KEY=""
-while (($#)); do
-    case "$1" in
-        --engine) shift; ENGINE="${1:?missing value}" ;;
-        --model-id) shift; MODEL="${1:?missing value}" ;;
-        --engine-version) shift; ENGINE_VERSION="${1:?missing value}" ;;
-        --url) shift; BASE_URL="${1:?missing value}" ;;
-        --prompt-tokens) shift; SIZES="${1:?missing value}" ;;
-        --decode-tokens) shift; DECODE_TOKENS="${1:?missing value}" ;;
-        --runs) shift; RUNS="${1:?missing value}" ;;
-        --long-runs) shift; LONG_RUNS="${1:?missing value}" ;;
-        --corpus) shift; CORPUS="${1:?missing value}" ;;
-        --timeout) shift; TIMEOUT_S="${1:?missing value}" ;;
-        --api-key) shift; API_KEY="${1:?missing value}" ;;
-        -h|--help) usage; exit 0 ;;
-        *) die "unknown option: $1" ;;
-    esac
-    shift
-done
+parse_flags engine:ENGINE model-id:MODEL engine-version:ENGINE_VERSION url:BASE_URL prompt-tokens:SIZES decode-tokens:DECODE_TOKENS runs:RUNS long-runs:LONG_RUNS corpus:CORPUS timeout:TIMEOUT_S api-key:API_KEY -- "$@"
 [[ -n "${ENGINE}" && -n "${MODEL}" ]] || { usage >&2; die "--engine and --model-id are required"; }
 BASE_URL="${BASE_URL:-http://${HOST}:${PORT}/v1}"
 
-require_command python3
-require_command jq
+require_all python3 jq
 ensure_results_dir
 
 if is_macos; then
