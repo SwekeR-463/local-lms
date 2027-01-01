@@ -16,17 +16,8 @@ if [[ -n "${1:-}" && "${1}" != -* ]]; then MODEL_ARG="$1"; shift; fi
 load_model_profile "${MODEL_ARG}"
 
 SAMPLING="greedy"
-while (($#)); do
-    case "$1" in
-        --sampling) shift; SAMPLING="${1:?missing value for --sampling}" ;;
-        -h|--help)
-            printf '%s\n' 'Usage: scripts/benchmark.sh [MODEL] [--sampling greedy|profile]'
-            exit 0
-            ;;
-        *) die "unknown option: $1" ;;
-    esac
-    shift
-done
+USAGE_TEXT='Usage: scripts/benchmark.sh [MODEL] [--sampling greedy|profile]'
+parse_flags sampling:SAMPLING -- "$@"
 case "${SAMPLING}" in
     greedy|profile) ;;
     *) die "unknown --sampling mode: ${SAMPLING}" ;;
@@ -46,8 +37,7 @@ if [[ "${SAMPLING}" == profile ]]; then
     [[ "${SAMPLING_JSON}" != '{}' ]] || die "--sampling profile requires sampling parameters in ${MODEL_CONFIG}"
 fi
 
-require_command curl
-require_command jq
+require_all curl jq
 ensure_results_dir
 curl --fail --silent "http://${HOST}:${PORT}/health" >/dev/null || die "server is not healthy at http://${HOST}:${PORT}"
 

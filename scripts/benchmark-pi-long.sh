@@ -29,28 +29,11 @@ EOF
 }
 
 ENGINE="" MODEL="" BASE_URL="" ENGINE_VERSION="" CONTEXT_WINDOW=131072 MODULES=44 THINKING=medium TIMEOUT_S=5400 TIMING=1
-while (($#)); do
-    case "$1" in
-        --engine) shift; ENGINE="${1:?missing value}" ;;
-        --model-id) shift; MODEL="${1:?missing value}" ;;
-        --url) shift; BASE_URL="${1:?missing value}" ;;
-        --engine-version) shift; ENGINE_VERSION="${1:?missing value}" ;;
-        --context-window) shift; CONTEXT_WINDOW="${1:?missing value}" ;;
-        --modules) shift; MODULES="${1:?missing value}" ;;
-        --thinking) shift; THINKING="${1:?missing value}" ;;
-        --timeout) shift; TIMEOUT_S="${1:?missing value}" ;;
-        --no-timing) TIMING=0 ;;
-        -h|--help) usage; exit 0 ;;
-        *) die "unknown option: $1" ;;
-    esac
-    shift
-done
+parse_flags engine:ENGINE model-id:MODEL url:BASE_URL engine-version:ENGINE_VERSION context-window:CONTEXT_WINDOW modules:MODULES thinking:THINKING timeout:TIMEOUT_S no-timing:TIMING=0 -- "$@"
 [[ -n "${ENGINE}" && -n "${MODEL}" && -n "${BASE_URL}" ]] || { usage >&2; die "--engine, --model-id and --url are required"; }
 [[ "${ENGINE}" =~ ^[a-zA-Z0-9._-]+$ ]] || die "engine label must be [a-zA-Z0-9._-]: ${ENGINE}"
 
-require_command pi
-require_command jq
-require_command python3
+require_all pi jq python3
 ensure_results_dir
 
 OUT="$(unique_path "${RESULTS_DIR}/pi-long-${MODEL}-${ENGINE}-$(timestamp)")"

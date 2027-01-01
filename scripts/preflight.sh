@@ -24,16 +24,7 @@ Options:
 EOF
 }
 
-while (($#)); do
-    case "$1" in
-        --allow-missing-model) ALLOW_MISSING_MODEL=1 ;;
-        --allow-missing-runtime) ALLOW_MISSING_RUNTIME=1 ;;
-        --diagnose) DIAGNOSE=1 ;;
-        -h|--help) usage; exit 0 ;;
-        *) die "unknown option: $1" ;;
-    esac
-    shift
-done
+parse_flags allow-missing-model:ALLOW_MISSING_MODEL=1 allow-missing-runtime:ALLOW_MISSING_RUNTIME=1 diagnose:DIAGNOSE=1 -- "$@"
 
 ensure_results_dir
 PREFLIGHT_FILE="$(unique_path "${RESULTS_DIR}/preflight-$(timestamp).txt")"
