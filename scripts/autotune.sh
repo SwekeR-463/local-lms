@@ -9,9 +9,7 @@ MODEL_ARG=""
 if [[ -n "${1:-}" && "${1}" != -* ]]; then MODEL_ARG="$1"; shift; fi
 load_model_profile "${MODEL_ARG}"
 
-require_command curl
-require_command jq
-require_command ps
+require_all curl jq ps
 
 QUICK=0
 RESUME=0
@@ -19,22 +17,8 @@ DRY_RUN=0
 CPU_MOE_SWEEP=0
 MIN_CONTEXT=0
 MAX_CONTEXT="${PREFERRED_CONTEXT}"
-while (($#)); do
-    case "$1" in
-        --quick) QUICK=1 ;;
-        --resume) RESUME=1 ;;
-        --dry-run) DRY_RUN=1 ;;
-        --cpu-moe-sweep) CPU_MOE_SWEEP=1 ;;
-        --min-context) shift; MIN_CONTEXT="${1:?missing value for --min-context}" ;;
-        --max-context) shift; MAX_CONTEXT="${1:?missing value for --max-context}" ;;
-        -h|--help)
-            printf '%s\n' 'Usage: scripts/autotune.sh [MODEL] [--quick] [--cpu-moe-sweep] [--resume] [--dry-run] [--min-context TOKENS] [--max-context TOKENS]'
-            exit 0
-            ;;
-        *) die "unknown option: $1" ;;
-    esac
-    shift
-done
+USAGE_TEXT='Usage: scripts/autotune.sh [MODEL] [--quick] [--cpu-moe-sweep] [--resume] [--dry-run] [--min-context TOKENS] [--max-context TOKENS]'
+parse_flags quick:QUICK=1 resume:RESUME=1 dry-run:DRY_RUN=1 cpu-moe-sweep:CPU_MOE_SWEEP=1 min-context:MIN_CONTEXT max-context:MAX_CONTEXT -- "$@"
 
 if [[ "${DRY_RUN}" == 1 ]]; then
     # Dry run only prints the candidate matrix, so tolerate a host without the

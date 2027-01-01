@@ -16,8 +16,7 @@ case "${1:-}" in
     *) die "unknown option: $1" ;;
 esac
 
-require_command git
-require_command cmake
+require_all git cmake
 
 SOURCE_DIR="$(project_path "${SOURCE_DIR}")"
 BUILD_DIR="$(project_path "${BUILD_DIR}")"

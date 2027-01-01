@@ -104,8 +104,59 @@ die() {
     exit 1
 }
 
+# --- shared flag parsing ------------------------------------------------------
+#
+# parse_flags SPEC... -- "$@"
+#
+# Each SPEC is one flag, without the leading dashes:
+#   name:VAR        value flag  -> VAR gets the next argument
+#   name:VAR=value  assignment -> VAR is set to value when the flag appears
+#
+# -h/--help prints usage() when the script defines it, else $USAGE_TEXT, and
+# exits 0. Unknown flags die with ${UNKNOWN_OPTION_MSG:-unknown option}: $1.
+parse_flags() {
+    local -a specs=()
+    local spec name var val s
+    while (($#)) && [[ "$1" != "--" ]]; do specs+=("$1"); shift; done
+    [[ "${1:-}" == "--" ]] && shift
+    while (($#)); do
+        case "$1" in
+            -h|--help)
+                if declare -F usage >/dev/null; then usage; else printf '%s\n' "${USAGE_TEXT:-}"; fi
+                exit 0
+                ;;
+            --*)
+                name="${1#--}"
+                spec=""
+                for s in "${specs[@]}"; do
+                    [[ "${s%%:*}" == "${name}" ]] && { spec="$s"; break; }
+                done
+                if [[ -z "${spec}" ]]; then die "${UNKNOWN_OPTION_MSG:-unknown option}: $1"; fi
+                var="${spec#*:}"
+                if [[ "${var}" == *=* ]]; then
+                    val="${var#*=}"
+                    var="${var%%=*}"
+                    printf -v "${var}" '%s' "${val}"
+                    shift
+                else
+                    shift
+                    if (($# == 0)); then die "missing value for --${name}"; fi
+                    printf -v "${var}" '%s' "$1"
+                    shift
+                fi
+                ;;
+            *) die "${UNKNOWN_OPTION_MSG:-unknown option}: $1" ;;
+        esac
+    done
+}
+
 require_command() {
     command -v "$1" >/dev/null 2>&1 || die "required command not found: $1"
+}
+
+require_all() {
+    local c
+    for c in "$@"; do require_command "$c"; done
 }
 
 project_path() {
