@@ -14,26 +14,15 @@ fi
 MODEL_ARG="${1:-}"
 [[ -n "${MODEL_ARG}" && "${MODEL_ARG}" != -* ]] && shift
 SAMPLING="greedy"
-while (($#)); do
-    case "$1" in
-        --sampling) shift; SAMPLING="${1:?missing value for --sampling}" ;;
-        -h|--help)
-            printf '%s\n' 'Usage: scripts/benchmark-code.sh [MODEL] [--sampling greedy|profile]'
-            exit 0
-            ;;
-        *) die "unknown option: $1" ;;
-    esac
-    shift
-done
+USAGE_TEXT='Usage: scripts/benchmark-code.sh [MODEL] [--sampling greedy|profile]'
+parse_flags sampling:SAMPLING -- "$@"
 case "${SAMPLING}" in
     greedy|profile) ;;
     *) die "unknown --sampling mode: ${SAMPLING}" ;;
 esac
 load_model_profile "${MODEL_ARG}"
 
-require_command curl
-require_command jq
-require_command python3
+require_all curl jq python3
 curl --fail --silent "http://${HOST}:${PORT}/health" >/dev/null || die "server is not healthy at http://${HOST}:${PORT}"
 EXPECTED_MODEL="$(resolve_model_path)"
 SERVER_MODEL="$(curl --fail --silent "http://${HOST}:${PORT}/v1/models" | jq -r '.data[0].id // empty')"

@@ -14,18 +14,8 @@ PORT="${CODEX_LOCAL_PORT:-${PORT}}"
 SKIP_PREFLIGHT="${SKIP_PREFLIGHT:-0}"
 
 FOREGROUND=0
-while (($#)); do
-    case "$1" in
-        --foreground) FOREGROUND=1 ;;
-        --skip-preflight) SKIP_PREFLIGHT=1 ;;
-        -h|--help)
-            printf '%s\n' 'Usage: scripts/run.sh [MODEL] [--foreground] [--skip-preflight]'
-            exit 0
-            ;;
-        *) die "unknown option: $1" ;;
-    esac
-    shift
-done
+USAGE_TEXT='Usage: scripts/run.sh [MODEL] [--foreground] [--skip-preflight]'
+parse_flags foreground:FOREGROUND=1 skip-preflight:SKIP_PREFLIGHT=1 -- "$@"
 
 SERVER="$(resolve_server_bin)"
 MODEL="$(resolve_model_path)"

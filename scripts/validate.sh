@@ -10,20 +10,11 @@ if [[ -n "${1:-}" && "${1}" != -* ]]; then MODEL_ARG="$1"; shift; fi
 load_model_profile "${MODEL_ARG}"
 
 MODE="short"
-while (($#)); do
-    case "$1" in
-        --short) MODE=short ;;
-        --accepted) MODE=accepted ;;
-        --preferred) MODE=preferred ;;
-        --quality) MODE=quality ;;
-        -h|--help) printf '%s\n' 'Usage: scripts/validate.sh [MODEL] [--short|--accepted|--preferred|--quality]'; exit 0 ;;
-        *) die "unknown validation mode: $1" ;;
-    esac
-    shift
-done
+USAGE_TEXT='Usage: scripts/validate.sh [MODEL] [--short|--accepted|--preferred|--quality]'
+UNKNOWN_OPTION_MSG="unknown validation mode"
+parse_flags short:MODE=short accepted:MODE=accepted preferred:MODE=preferred quality:MODE=quality -- "$@"
 
-require_command curl
-require_command jq
+require_all curl jq
 SERVER="$(resolve_server_bin)"
 MODEL="$(resolve_model_path)"
 [[ -n "${MODEL}" ]] || die "model is required"
