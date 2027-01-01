@@ -1,0 +1,9 @@
+Implement `build_manifest(records, out_path, min_chars=10)` in Python (standard library only) for a captioning data pipeline. `records` is a list of dicts with keys `path` (str), `caption` (str), `sha256` (str, hash of the media file) and `attempt` (int, retry number). Apply these steps in order:
+
+1. Drop records whose caption, stripped, has fewer than `min_chars` characters (count them as `dropped_short`).
+2. For each `path` keep only the record with the highest `attempt` (a tie goes to the one later in the list); each record removed this way counts as `superseded`.
+3. Among the remaining paths in ascending order, if several paths share a `sha256`, keep only the first path and count the others as `dropped_dup_content`.
+4. Write the survivors to `out_path` as JSON Lines, sorted by `path`, one object per line with exactly the keys `path`, `caption` (stripped) and `sha256`, serialised with `json.dumps(obj, ensure_ascii=False, sort_keys=True)` plus a newline.
+5. The write must be atomic: if anything fails (for example a record that cannot be serialised), an existing `out_path` must be left exactly as it was and no temporary file may be left in its directory.
+
+Return the dict `{"kept", "dropped_short", "superseded", "dropped_dup_content"}` of counts. Return only complete Python source code.

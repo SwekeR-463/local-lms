@@ -1,0 +1,58 @@
+{
+  "corpus": {
+    "mode": "diverse",
+    "source": "python stdlib *.py",
+    "python": "3.12.3",
+    "chars": 4673131,
+    "sha256": "01ac2f902499ba8f0b3522dd94a4cf08fb45ef3c2dddb72f8815332be740c04f"
+  },
+  "model_id": "ornith15-35b-apex-compact",
+  "engine": "polystrata-deep",
+  "engine_version": "v0.1.45-poly.7+fabae0d",
+  "base_url": "http://127.0.0.1:8000/v1",
+  "hardware": "13th Gen Intel(R) Core(TM) i5-13420H; NVIDIA GeForce RTX 4050 Laptop GPU, 6141 MiB",
+  "run_at": "2026-11-01T21:54:07+0530",
+  "decode_tokens": 2048,
+  "sampling": {
+    "temperature": 0,
+    "seed": 42
+  },
+  "method": "client-side streaming; prefill_tps = prompt_tokens / time-to-first-token (cold, nonce-prefixed prompt, cache_prompt=false); decode_tps = (completion_tokens - 1) / (last token - first token); first512/last512 are the rates over the first and last 512 generated tokens",
+  "sizes": [
+    {
+      "target_prompt_tokens": 32768,
+      "runs": [
+        {
+          "ok": true,
+          "finish_reason": "length",
+          "ttft_s": 30.275,
+          "decode_s": 44.54,
+          "completion_tokens": 2048,
+          "completion_source": "usage",
+          "server_prompt_tokens": 33306,
+          "decode_tps": 45.959,
+          "decode_tps_first512": 41.491,
+          "decode_tps_last512": 42.382,
+          "disk_read_mib": 4391,
+          "prompt_tokens": 33306,
+          "slice_offset": 0,
+          "prompt_tokens_source": "usage",
+          "prefill_tps": 1100.105,
+          "vram_used_mib": 5513,
+          "gpu_temp_c": 87,
+          "gpu_clock_mhz": 2295,
+          "mem_available_mib": 13557
+        }
+      ],
+      "runs_ok": 1,
+      "runs_attempted": 1,
+      "prompt_tokens": 33306,
+      "ttft_s_median": 30.27,
+      "prefill_tps_median": 1100.11,
+      "decode_tps_median": 45.96,
+      "decode_tps_first512_median": 41.49,
+      "decode_tps_last512_median": 42.38,
+      "errors": []
+    }
+  ]
+}

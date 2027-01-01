@@ -1,0 +1,9 @@
+Implement `process_all(items, work_fn, out_dir)` in Python (standard library only): a resumable batch job for a captioning pipeline. `items` is a list of string ids (safe as file names), `work_fn(id)` returns a JSON-serialisable result, and `out_dir` is a directory (create it if missing).
+
+- Each item's result lives in `out_dir/<id>.json` as `{"id": <id>, "result": <result>}`. An item is done only if that file exists and parses as JSON with both keys; a missing or corrupt file means the item must be processed.
+- Write each result atomically (temp file in `out_dir`, then `os.replace`), so a crash never leaves a half-written `<id>.json`.
+- Process items in the given order and skip the ones already done, so a re-run after a crash only does the remaining work.
+- If `work_fn` raises an `Exception`, record one line `{"id": ..., "error": repr(exc)}` in `out_dir/errors.jsonl` (append), count the item as failed, and carry on. Failed items are retried on the next run. Do not catch `BaseException`: a `KeyboardInterrupt` must propagate immediately.
+- Leave unrelated files in `out_dir` alone. Return `{"done": n_processed_now, "skipped": n_already_done, "failed": n_failed}`.
+
+Return only complete Python source code.

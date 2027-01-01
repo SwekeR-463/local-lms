@@ -1,0 +1,9 @@
+A data pipeline asks a vision-language model to caption images and reply with JSON like `{"caption": "...", "tags": ["...", "..."]}`, but real replies are messy. Implement `parse_caption(text)` in Python (standard library only) returning `{"caption": str, "tags": list[str]}` or `None`:
+
+1. Find the first JSON object in `text` that has a `"caption"` key (key match is case-insensitive) with a non-empty string value. The object may be wrapped in ``` or ```json fences or surrounded by other prose, and may contain trailing commas before `}` or `]`. An object without a usable caption is skipped and the search continues with later objects.
+2. `caption` is that value with surrounding whitespace stripped (inner newlines kept). `tags` is the `"tags"` value if it is a list, keeping only strings, stripped, non-empty, de-duplicated in first-seen order; any other value gives `[]`.
+3. If the reply was cut off before the object closed but the `"caption"` string itself is complete, return that caption with `tags` `[]`.
+4. If the text contains no `{` character at all, return the whole stripped text as the caption with `tags` `[]` (or `None` if it is empty or only whitespace).
+5. In every other case (a `{` is present but no usable caption can be found, including a caption cut off mid-string) return `None`.
+
+Return only complete Python source code.

@@ -1,0 +1,9 @@
+Implement `classification_report(y_true, y_pred, scores, num_classes, k=3)` in Python with numpy (no scikit-learn) for an audio classifier. `y_true` and `y_pred` are int arrays of length N with values in `0..num_classes-1`, and `scores` is an (N, num_classes) float array of per-class scores. Return a dict with:
+
+- `"confusion"`: an int array (num_classes, num_classes), rows = true class, columns = predicted class.
+- `"accuracy"`: the fraction of correct predictions.
+- `"per_class_recall"`: a list of length num_classes, `tp / support`, or `float("nan")` for a class with no true samples.
+- `"macro_f1"`: the mean F1 over only the classes that have at least one true sample. Per class, precision is `tp / predicted_count` (0.0 if the class was never predicted), recall as above, and F1 is `2PR / (P + R)` (0.0 when P + R is 0).
+- `"topk_accuracy"`: the fraction of samples whose true class is among the k highest scores; rank with a stable sort on negated scores so equal scores go to the lower class index.
+
+Return only complete Python source code.

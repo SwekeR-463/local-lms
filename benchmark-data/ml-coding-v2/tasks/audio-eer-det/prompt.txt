@@ -1,0 +1,7 @@
+Implement two functions in Python with numpy (no scikit-learn) for scoring an audio verification or detection system. `scores` is a sequence of real scores where a higher score means "more likely a target", and `labels` is a sequence of 0/1 values (1 = target, 0 = non-target).
+
+`compute_det_curve(scores, labels)` returns `(far, frr, thresholds)`, three numpy arrays of equal length. `thresholds` is the ascending array of the unique score values followed by `np.inf`. At threshold t a trial is accepted when `score >= t`: `far[i]` is the fraction of non-target trials accepted at `thresholds[i]`, and `frr[i]` is the fraction of target trials rejected (score < t).
+
+`compute_eer(scores, labels)` returns the equal error rate as a float: take the first threshold (in ascending order) where `abs(far - frr)` is smallest and return `(far + frr) / 2` there.
+
+Both accept lists or arrays and must raise `ValueError` if the labels contain only one class. Return only complete Python source code.

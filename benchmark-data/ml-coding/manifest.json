@@ -1,0 +1,57 @@
+{
+  "suite_id": "ml-coding-v1",
+  "language": "python",
+  "environment": "numpy, pandas, scikit-learn and scipy are installed; PyTorch is not",
+  "tasks": [
+    {
+      "id": "softmax-xent",
+      "file": "solution.py",
+      "kind": "write"
+    },
+    {
+      "id": "conv2d-valid",
+      "file": "solution.py",
+      "kind": "write"
+    },
+    {
+      "id": "auc-roc",
+      "file": "solution.py",
+      "kind": "write"
+    },
+    {
+      "id": "kmeans",
+      "file": "solution.py",
+      "kind": "write"
+    },
+    {
+      "id": "attention-causal",
+      "file": "solution.py",
+      "kind": "write"
+    },
+    {
+      "id": "pandas-lag-features",
+      "file": "solution.py",
+      "kind": "write"
+    },
+    {
+      "id": "sklearn-no-leak",
+      "file": "solution.py",
+      "kind": "write"
+    },
+    {
+      "id": "ridge-closed-form",
+      "file": "solution.py",
+      "kind": "write"
+    },
+    {
+      "id": "bugfix-batchnorm",
+      "file": "batchnorm.py",
+      "kind": "fix"
+    },
+    {
+      "id": "bugfix-train-loop",
+      "file": "train.py",
+      "kind": "fix"
+    }
+  ]
+}

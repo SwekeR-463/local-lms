@@ -1,0 +1,7 @@
+Implement `plan_clips(duration, clip_len, stride, cover_tail=True)` in Python for a video dataset pre-extractor. All values are in seconds. Return a list of `(start, end)` tuples, each value a float rounded to 6 decimals, in time order.
+
+- Clip i starts at `i * stride` (compute it as a multiplication, not by repeated addition) and ends at `start + clip_len`. Include clip i while `i * stride + clip_len <= duration + 1e-9`.
+- If `duration < clip_len` (short video) but `duration > 0`, return the single clip `(0.0, duration)`. If `duration <= 0`, return `[]`.
+- If `cover_tail` is true and the last clip ends before `duration - 1e-9`, append one final clip `(duration - clip_len, duration)`, unless its start is not strictly after the previous clip's start.
+
+Examples: `plan_clips(10, 4, 3)` is `[(0,4),(3,7),(6,10)]`; `plan_clips(10, 4, 4)` is `[(0,4),(4,8),(6,10)]`, and with `cover_tail=False` it is `[(0,4),(4,8)]`; `plan_clips(2.5, 4, 2)` is `[(0.0, 2.5)]`. Return only complete Python source code.

@@ -22,3 +22,9 @@ results/preflight-*.txt
 /results/terminal-bench/
 eval_results*/
 /gen-outputs/
+
+# Raw pi agent session folders are large; only each run's summary.json is tracked.
+results/pi-*/*
+!results/pi-*/summary.json
+results/_incomplete/
+results/_superseded/

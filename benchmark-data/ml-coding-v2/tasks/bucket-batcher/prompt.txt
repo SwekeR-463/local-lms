@@ -1,0 +1,9 @@
+A captioning pipeline feeds images of many sizes to a vision-language model and wants batches that pad as little as possible. Implement `make_batches(items, max_tokens, bucket=64, patch=14)` in Python (standard library only). `items` is a list of `(id, width, height)` tuples with string ids.
+
+- An item's bucket shape is `(W, H)` = width and height each rounded UP to a multiple of `bucket`. All items in a batch share one bucket shape and are padded to it.
+- A padded image costs `ceil(W / patch) * ceil(H / patch)` tokens; a batch may hold `n` items only if `n * cost <= max_tokens`.
+- Process buckets in ascending `(W, H)` order. Within a bucket sort ids ascending and fill batches greedily: each batch takes as many of the next ids as fit.
+- Return a list of batches, each a list of ids. Every item appears exactly once.
+- If any single padded item costs more than `max_tokens`, raise `ValueError` naming that id.
+
+Return only complete Python source code.

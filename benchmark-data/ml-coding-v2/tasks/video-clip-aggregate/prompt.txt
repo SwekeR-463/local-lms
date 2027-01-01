@@ -1,0 +1,8 @@
+Implement `aggregate_clip_scores(scores, method="mean_prob", weights=None)` in Python with numpy. A video was split into N clips and a classifier produced an (N, C) array of per-clip logits `scores`. Return `(pred_class, video_scores)`: `pred_class` is a Python int (the argmax of `video_scores`, ties going to the lowest class index) and `video_scores` is a length-C float array. Normalise `weights` (default all ones) to sum to 1 and then:
+
+- `"mean_prob"`: softmax each clip's logits (numerically stable), then take the weighted mean over clips.
+- `"mean_logit"`: the weighted mean of the raw logits.
+- `"max"`: the per-class maximum over clips (weights are ignored).
+- `"vote"`: each clip votes for its own argmax class (ties to the lowest index) with its weight; `video_scores` is the total weight per class.
+
+Raise `ValueError` for an unknown method, for `scores` that is not 2-D or has no clips, for `weights` of the wrong length or with a negative entry, or for weights that sum to 0. Return only complete Python source code.
